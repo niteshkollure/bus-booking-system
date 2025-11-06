@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h3>Welcome {{ current_user.name }}</h3>
+<h5 class="mt-4">Available Buses</h5>
+{% for bus in buses %}
+<div class="card mt-3 p-3">
+  <strong>{{ bus[1] }}</strong> — {{ bus[2] }} → {{ bus[3] }} <br>
+  <small>Departs: {{ bus[4] }} | Arrives: {{ bus[5] }}</small><br>
+  <span>Fare: ₹{{ "%.2f"|format(bus[6]) }}</span><br>
+  <a href="{{ url_for('book', bus_id=bus[0]) }}" class="btn btn-primary mt-2">Book</a>
+</div>
+{% endfor %}
+{% endblock %}

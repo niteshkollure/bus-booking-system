@@ -1,0 +1,32 @@
+﻿[
+    {
+        "bus_number": "BUS001",
+        "route_from": "Mumbai",
+        "route_to": "Pune",
+        "departure_time": "06:00",
+        "arrival_time": "09:30",
+        "price": 350.0,
+        "total_seats": 40,
+        "bus_type": "AC Sleeper"
+    },
+    {
+        "bus_number": "BUS002",
+        "route_from": "Mumbai",
+        "route_to": "Pune",
+        "departure_time": "14:00",
+        "arrival_time": "17:30",
+        "price": 250.0,
+        "total_seats": 40,
+        "bus_type": "Non-AC Seater"
+    },
+    {
+        "bus_number": "BUS003",
+        "route_from": "Delhi",
+        "route_to": "Jaipur",
+        "departure_time": "08:00",
+        "arrival_time": "13:00",
+        "price": 500.0,
+        "total_seats": 36,
+        "bus_type": "AC Sleeper"
+    }
+]

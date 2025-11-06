@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Passenger Login — 3D Bus</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* small self-contained styling for the 3D login */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #041526, #02101a);
+      color: #fff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      perspective: 1000px;
+    }
+    .stage {
+      width: 760px;
+      max-width: 95%;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* 3d bus visual */
+    .bus-3d {
+      width: 100%;
+      height: 260px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: tilt 6s ease-in-out infinite alternate;
+    }
+    @keyframes tilt {
+      from { transform: rotateY(-8deg) translateZ(-10px); }
+      to   { transform: rotateY(8deg) translateZ(10px); }
+    }
+    .bus-body {
+      position: absolute;
+      left: 0;
+      top: 30px;
+      right: 0;
+      height: 160px;
+      border-radius: 18px;
+      background: linear-gradient(90deg,#ff6b6b,#ff8a66);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.5);
+      transform: translateZ(40px);
+      overflow: hidden;
+    }
+    .bus-window {
+      position: absolute;
+      top: 22px;
+      left: 24px;
+      right: 24px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.18);
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.25);
+    }
+    .bus-stripe {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100px;
+      height: 30px;
+      background: rgba(255,255,255,0.06);
+    }
+    .wheel {
+      position: absolute;
+      bottom: -26px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #111;
+      border: 8px solid rgba(255,255,255,0.08);
+      left: 40px;
+      transform: translateZ(10px);
+      animation: spin 1.75s linear infinite;
+    }
+    .wheel.w2 { left: calc(100% - 110px); }
+    @keyframes spin { to { transform: rotate(360deg) translateZ(10px); } }
+
+    /* floating login panel */
+    .login-panel {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 18px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .login-panel h3 { margin: 0 0 10px; font-size: 20px; }
+    .login-panel input {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.02);
+      color: #fff;
+    }
+    .login-panel button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg,#ff6b6b,#ff8a66);
+      color: #081018;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .login-note { color: #b7c6cf; font-size: 13px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- left: 3D bus visual -->
+    <div class="bus-3d" aria-hidden="true">
+      <div class="bus-body"></div>
+      <div class="bus-window"></div>
+      <div class="bus-stripe"></div>
+      <div class="wheel"></div>
+      <div class="wheel w2"></div>
+    </div>
+
+    <!-- right: login form -->
+    <div>
+      <div class="login-panel" role="form" aria-labelledby="login-title">
+        <h3 id="login-title">Passenger Login</h3>
+
+        {% if error %}<div style="color:#ffb3b3;margin-bottom:8px">{{ error }}</div>{% endif %}
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div style="margin-bottom:8px">
+              {% for cat,msg in messages %}<div style="color:#b6ffcf">{{ msg }}</div>{% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('login') }}">
+          <input type="text" name="username" placeholder="Your name" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit">Login</button>
+        </form>
+        <div class="login-note">Demo login: any non-empty username & password. Admin uses /admin/login</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

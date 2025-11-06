@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}All Passenger Bookings{% endblock %}
+{% block content %}
+<section class="container">
+  <h2>All Bookings</h2>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>PNR</th>
+        <th>Passenger</th>
+        <th>Email</th>
+        <th>Seats</th>
+        <th>Bus</th>
+        <th>Route</th>
+        <th>Amount</th>
+        <th>Booked At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td><strong>{{ b['pnr'] }}</strong></td>
+        <td>{{ b['passenger_name'] }}</td>
+        <td>{{ b['passenger_email'] }}</td>
+        <td>{{ b['seat_numbers'] }}</td>
+        <td>{{ b['bus_number'] or '—' }}</td>
+        <td>{{ b['route_from'] or '—' }} &rarr; {{ b['route_to'] or '—' }}</td>
+        <td>₹ {{ "%.2f"|format(b['total_amount']) }}</td>
+        <td>{{ b['booking_date'] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" style="text-align:center;color:var(--muted-color)">No bookings yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:40px">Registered Passengers</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in passengers %}
+      <tr>
+        <td>{{ p['id'] }}</td>
+        <td>{{ p['name'] }}</td>
+        <td>{{ p['email'] }}</td>
+        <td>{{ p['phone'] or 'N/A' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+  <h2>Admin Dashboard</h2>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn-primary" href="{{ url_for('admin_add_bus') }}">Add Bus</a>
+    <a class="btn-secondary" href="{{ url_for('passenger_bookings') }}">View All Bookings</a>
+    <a class="btn-danger" href="{{ url_for('logout') }}">Sign out</a>
+  </div>
+
+  <h3 style="margin-top:30px">Buses</h3>
+  <div class="bus-grid">
+    {% for b in buses %}
+    <div class="bus-card">
+      <div class="bus-title">{{ b['bus_number'] }}</div>
+      <div>{{ b['route_from'] }} &rarr; {{ b['route_to'] }}</div>
+      <div>{{ b['departure_time'] }} - {{ b['arrival_time'] }}</div>
+      <div>Seats: **{{ b['available_seats'] }}** / {{ b['total_seats'] }} | Type: {{ b['bus_type'] }}</div>
+      <div style="margin-top:8px;font-size:1rem">Price: ₹ {{ "%.2f"|format(b['price']) }}</div>
+    </div>
+    {% else %}
+    <p>No buses available.</p>
+    {% endfor %}
+  </div>
+
+  <h3 style="margin-top:40px">Recent Bookings</h3>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>PNR</th>
+        <th>Passenger</th>
+        <th>Bus No</th>
+        <th>Seats</th>
+        <th>Amount</th>
+        <th>When</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for bk in bookings %}
+      <tr>
+        <td><strong>{{ bk['pnr'] }}</strong></td>
+        <td>{{ bk['passenger_name'] }}</td>
+        <td>{{ bk['bus_number'] }}</td>
+        <td>{{ bk['seat_numbers'] }}</td>
+        <td>₹ {{ "%.2f"|format(bk['total_amount']) }}</td>
+        <td>{{ bk['booking_date'].split(' ')[0] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" style="text-align:center;color:var(--muted-color)">No recent bookings.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

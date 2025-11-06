@@ -1,0 +1,174 @@
+/* static/styles.css */
+
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --background: #0d1a29;
+  --surface: #172a3e;
+  --text-color: #e6f0ff;
+  --muted-color: #9fb1bf;
+  --border-color: #243b55;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--background);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* --- Header --- */
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem 0;
+  box-shadow: var(--shadow);
+}
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+.brand span {
+  color: var(--primary-color);
+  margin-left: 8px;
+}
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.nav-link {
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+/* --- Content & Footer --- */
+.content {
+  padding: 2rem 0;
+}
+.site-footer {
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 2rem;
+  color: var(--muted-color);
+  border-top: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+/* --- Forms (Will style user_login.html) --- */
+form {
+  background-color: var(--surface);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"] {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color);
+  background-color: #0f2030;
+  border-radius: var(--radius);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+/* --- Buttons (Will style all buttons) --- */
+.btn, .btn-primary {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--primary-color);
+  transition: all 0.2s;
+}
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+  text-decoration: none;
+}
+.btn {
+  background-color: transparent;
+  color: var(--text-color);
+  border-color: var(--muted-color);
+}
+.btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-color);
+  text-decoration: none;
+}
+
+/* --- Flash Messages --- */
+.flashes {
+  margin-bottom: 1.5rem;
+}
+.flash {
+  padding: 1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.flash.success {
+  background-color: #1a4d1b;
+  color: #4CAF50;
+  border: 1px solid #4CAF50;
+}
+.flash.danger {
+  background-color: #5c1a1a;
+  color: #f44336;
+  border: 1px solid #f44336;
+}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card app-card p-4">
+      <h5>Admin Login</h5>
+      <form method="post" action="{{ url_for('admin_login') }}">
+        <div class="mb-3">
+          <input class="form-control" name="username" placeholder="admin username" required>
+        </div>
+        <div class="mb-3">
+          <input class="form-control" name="password" placeholder="password" type="password" required>
+        </div>
+        <button class="btn btn-accent w-100">Sign in</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

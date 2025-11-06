@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  <h3>Driver Dashboard</h3>
+  <p>Signed in as driver: {{ session.driver_username if session.driver_username else 'driver' }}</p>
+  <h5>All Buses</h5>
+  <div class="list-group">
+    {% for bus in buses %}
+      <div class="list-group-item d-flex justify-content-between">
+        <div>{{ bus[1] }} — {{ bus[2] }} → {{ bus[3] }} | Dep: {{ bus[4] }}</div>
+        <div>Seats: {{ bus[7] }}</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

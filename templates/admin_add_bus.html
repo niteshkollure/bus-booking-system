@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Bus{% endblock %}
+{% block content %}
+<section class="auth-form-wrap" style="max-width:640px;margin-top:20px">
+  <h2>Add New Bus</h2>
+  <form method="post">
+    <label>Bus number</label><input name="bus_number" required />
+    <label>From (route_from)</label><input name="route_from" required />
+    <label>To (route_to)</label><input name="route_to" required />
+    <label>Departure time</label><input name="departure_time" placeholder="HH:MM" required />
+    <label>Arrival time</label><input name="arrival_time" placeholder="HH:MM" required />
+    <label>Price</label><input name="price" type="number" step="0.01" required />
+    <label>Total seats</label><input name="total_seats" type="number" required />
+    <label>Bus type (e.g., AC Sleeper)</label><input name="bus_type" required />
+    <div style="margin-top:20px;display:flex;gap:12px">
+      <button class="btn-primary">Add bus</button>
+      <a class="btn-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

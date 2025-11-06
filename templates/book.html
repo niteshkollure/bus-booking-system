@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Book Seats{% endblock %}
+{% block content %}
+<h3>{{ bus[1] }} — {{ bus[2] }} → {{ bus[3] }}</h3>
+<p>Fare: ₹{{ "%.2f"|format(bus[6]) }}</p>
+<hr>
+<div id="seat-container" class="d-flex flex-wrap" style="max-width:300px;">
+  {% for i in range(1, (bus[7] or 40)+1) %}
+    {% set seat_num = i|string %}
+    {% if seat_num in booked_seats %}
+      <div class="btn btn-secondary m-1" style="width:45px;" disabled>{{ i }}</div>
+    {% else %}
+      <div class="btn btn-outline-primary seat m-1" style="width:45px;" data-seat="{{ i }}">{{ i }}</div>
+    {% endif %}
+  {% endfor %}
+</div>
+<form method="post" action="{{ url_for('confirm_booking') }}">
+  <input type="hidden" name="bus_id" value="{{ bus[0] }}">
+  <input type="hidden" name="seats" id="selectedSeats">
+  <button class="btn btn-success mt-3">Confirm Booking</button>
+</form>
+<script>
+let selected = [];
+document.querySelectorAll('.seat').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const seat = btn.dataset.seat;
+    if(selected.includes(seat)){
+      selected = selected.filter(s=>s!==seat);
+      btn.classList.remove('btn-primary'); btn.classList.add('btn-outline-primary');
+    } else {
+      selected.push(seat);
+      btn.classList.remove('btn-outline-primary'); btn.classList.add('btn-primary');
+    }
+    document.getElementById('selectedSeats').value = selected.join(',');
+  });
+});
+</script>
+{% endblock %}

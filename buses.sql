@@ -1,0 +1,16 @@
+INSERT INTO buses (bus_number, route_from, route_to, departure_time, arrival_time, price, total_seats, bus_type) VALUES
+('BUS007', 'Hyderabad', 'Bangalore', '23:00', '06:30', 750.0, 44, 'AC Sleeper'),
+('BUS008', 'Hyderabad', 'Chennai', '21:00', '05:30', 690.0, 40, 'AC Sleeper'),
+('BUS009', 'Chennai', 'Bangalore', '15:00', '21:00', 450.0, 44, 'Non-AC Seater'),
+('BUS010', 'Pune', 'Goa', '18:30', '06:00', 900.0, 38, 'AC Sleeper'),
+('BUS011', 'Goa', 'Mumbai', '19:00', '07:00', 1100.0, 40, 'AC Sleeper'),
+('BUS012', 'Jaipur', 'Jodhpur', '06:30', '11:00', 420.0, 42, 'Non-AC Seater'),
+('BUS013', 'Kolkata', 'Durgapur', '09:00', '12:00', 300.0, 45, 'Non-AC Seater'),
+('BUS014', 'Lucknow', 'Delhi', '20:00', '06:00', 850.0, 44, 'AC Sleeper'),
+('BUS015', 'Surat', 'Mumbai', '05:30', '10:30', 520.0, 40, 'AC Seater');
+('KA-01A-0001','Bengaluru','Mysuru','08:00','11:00',350.0,36,'Sleeper'),
+('KA-01A-0002','Bengaluru','Hyderabad','07:30','13:30',800.0,40,'AC Seater'),
+('KA-01A-0003','Bengaluru','Chennai','21:00','05:00',950.0,42,'AC Sleeper');('KA01AB1234', 'Bangalore', 'Mysore', '07:00', '09:30', 350.00, 40, 'AC'),
+('KA01CD5678', 'Bangalore', 'Mysore', '10:00', '12:30', 300.00, 40, 'Non-AC'),
+('KA02EF9012', 'Bangalore', 'Hyderabad', '20:00', '06:00', 900.00, 32, 'Sleeper'),
+('KA03GH3456', 'Mysore', 'Bangalore', '14:00', '16:30', 320.00, 40, 'AC'),

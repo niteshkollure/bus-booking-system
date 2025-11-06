@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Ticket{% endblock %}
+{% block content %}
+<h3>Your Ticket</h3>
+<p><strong>PNR:</strong> {{ booking[0] }}</p>
+<p><strong>Name:</strong> {{ booking[1] }}</p>
+<p><strong>Email:</strong> {{ booking[2] }}</p>
+<p><strong>Seats:</strong> {{ booking[3] }}</p>
+<p><strong>Date:</strong> {{ booking[4] }}</p>
+<p><strong>Amount:</strong> ₹{{ "%.2f"|format(booking[5]) }}</p>
+<a href="{{ url_for('index') }}" class="btn btn-primary">Home</a>
+{% endblock %}

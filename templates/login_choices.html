@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Sign in — BusBooking{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <div class="card app-card p-4" style="max-width:940px; width:100%;">
+    <div class="row g-0 align-items-center">
+      <div class="col-md-6 p-4">
+        <h3 class="mb-2">Welcome to <span style="color:var(--accent)">BusBooking</span></h3>
+        <p class="muted mb-4">Book seats, track buses in real-time and manage your bookings. Choose how to continue.</p>
+        <div class="d-grid gap-2">
+          <a href="{{ url_for('user_login') }}" class="btn btn-lg btn-outline-light">Passenger Login</a>
+          <a href="{{ url_for('user_register') }}" class="btn btn-lg btn-outline-light">Passenger Register</a>
+          <a href="{{ url_for('driver_login') }}" class="btn btn-lg btn-outline-light">Driver Login</a>
+          <a href="{{ url_for('admin_login') }}" class="btn btn-lg btn-outline-light">Admin Login</a>
+        </div>
+        <p class="muted mt-3">Need help? Contact support.</p>
+      </div>
+
+      <div class="col-md-6 p-4 d-none d-md-block" style="border-left:1px solid rgba(255,255,255,0.03)">
+        <div style="height:230px; display:flex;align-items:center;justify-content:center;">
+          <img src="https://cdn.jsdelivr.net/gh/iconic/open-source-icons@main/illustrations/bus.svg" alt="bus" style="width:220px;filter:invert(1) hue-rotate(190deg) saturate(.6);opacity:.9">
+        </div>
+        <div class="mt-2 muted">Fast, secure and modern bus booking UX.</div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

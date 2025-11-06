@@ -1,0 +1,86 @@
+def init_db():
+    """Create tables if they don't exist and seed a default admin + some buses."""
+    db = sqlite3.connect(DB_PATH)
+    cur = db.cursor()
+
+    # passengers
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS passengers (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL,
+        phone TEXT,
+        password TEXT NOT NULL,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+    # admin
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS admin (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL
+    )
+    """)
+
+    # buses
+    # NOTE: This block is the one that caused the error if it contained a '#' character.
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS buses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        bus_number TEXT,
+        route_from TEXT,
+        route_to TEXT,
+        departure_time TEXT,
+        arrival_time TEXT,
+        price REAL,
+        total_seats INTEGER,
+        bus_type TEXT,
+        available_seats INTEGER
+    )
+    """)
+
+    # bookings
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS bookings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        pnr TEXT UNIQUE NOT NULL,
+        passenger_id INTEGER,
+        passenger_name TEXT,
+        passenger_email TEXT,
+        passenger_phone TEXT,
+        bus_id INTEGER,
+        bus_number TEXT,
+        route_from TEXT,
+        route_to TEXT,
+        seat_numbers TEXT,
+        booking_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(passenger_id) REFERENCES passengers(id),
+        FOREIGN KEY(bus_id) REFERENCES buses(id)
+    )
+    """)
+
+    # seed a default admin if not exists
+    cur.execute("SELECT 1 FROM admin WHERE username='admin'")
+    if not cur.fetchone():
+        cur.execute("INSERT INTO admin (username, password) VALUES (?, ?)", ("admin", "adminpass"))
+
+    # seed a few buses if table empty
+    cur.execute("SELECT COUNT(*) as cnt FROM buses")
+    row = cur.fetchone()
+    if row and row[0] == 0:
+        sample_buses = [
+            ("BUS007", "Hyderabad", "Bangalore", "23:00", "06:30", 750.0, 44, "AC Sleeper", 44),
+            ("BUS008", "Hyderabad", "Chennai", "21:00", "05:30", 690.0, 40, "AC Sleeper", 40),
+            ("BUS009", "Chennai", "Bangalore", "15:00", "21:00", 450.0, 44, "Non-AC Seater", 44),
+            ("KA-01A-0001", "Bengaluru", "Mysuru", "08:00", "11:00", 350.0, 36, "Sleeper", 36),
+            ("KA-01A-0002", "Bengaluru", "Hyderabad", "07:30", "13:30", 800.0, 40, "AC Seater", 40),
+        ]
+        cur.executemany("""
+            INSERT INTO buses (bus_number, route_from, route_to, departure_time, arrival_time, price, total_seats, bus_type, available_seats)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, sample_buses)
+
+    db.commit()
+    db.close()
